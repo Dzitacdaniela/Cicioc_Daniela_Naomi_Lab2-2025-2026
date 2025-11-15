@@ -1,0 +1,80 @@
+﻿@page
+@model Cicioc_Daniela_Naomi_Lab2.Pages.Books.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+@{
+    ViewData["Title"] = "Selectare Authors";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-page="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Book[0].Title)
+            </th>
+            
+            <th>
+                @Html.DisplayNameFor(model => model.Book[0].Price)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Book[0].PublishingDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Book[0].Publisher.PublisherName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Book[0].Authors)
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.Book) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Title)
+            </td>
+            
+            <td>
+                @Html.DisplayFor(modelItem => item.Price)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PublishingDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Publisher.PublisherName)
+            </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Authors)
+                </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.ID">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@item.ID">Details</a> |
+                <a asp-page="./Delete" asp-route-id="@item.ID">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+
+<h2>Selectează un autor</h2>
+
+<form method="post">
+    <label for="autor">Alege autorul:</label><br />
+
+    <select id="autor" name="autor" class="form-control">
+        <option value="">-- Selectează un autor --</option>
+        <option value="stormie">Stormie Omartian</option>
+        <option value="gary">Gary Chapman</option>
+        <option value="elisabeth">Elisabeth Elliot</option>
+        <option value="gary">Gary Thomas</option>
+        <option value="paul">Paul Brand</option>
+    </select>
+</form>
